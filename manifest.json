@@ -6,14 +6,15 @@
     "description": "Fingerprints season audio with jellyfin-ffmpeg to find shared intros and credit roll start, optionally publishes Intro/Outro media segments, and injects a lightweight web client for manual or auto skip.",
     "owner": "SoyJuanFran",
     "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/SoyJuanFran/jellyfin-smart-skip/main/logo.png",
     "versions": [
       {
         "version": "12.4.0.5",
         "changelog": "Localized web skip button and toasts (Jellyfin Globalize + embedded fallbacks) for display language.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/SoyJuanFran/jellyfin-smart-skip/releases/download/v12.4.0.5/smart-skip_12.4.0.5.zip",
-        "checksum": "TBD",
-        "timestamp": "2026-12-10T13:00:00Z"
+        "checksum": "74d5eaebec5efa0d850be5e3c4d805f6",
+        "timestamp": "2026-12-17T20:19:58Z"
       },
       {
         "version": "12.4.0.4",

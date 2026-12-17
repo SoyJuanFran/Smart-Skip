@@ -10,6 +10,7 @@ description: >-
   optionally publishes Intro/Outro media segments, and injects a lightweight web client for
   manual or auto skip. GPL-3.0-only.
 category: "General"
+imageUrl: "https://raw.githubusercontent.com/SoyJuanFran/jellyfin-smart-skip/main/logo.png"
 license: "GPL-3.0-only"
 artifacts:
   - "Jellyfin.Plugin.SmartSkip.dll"

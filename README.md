@@ -15,7 +15,7 @@ keyboard skip in the web client.
 
 ## Install
 
-1. Add this repository URL to **Dashboard → Plugins → Repositories** (placeholder: `https://example.com/smart-skip/manifest.json`).
+1. Add this repository URL to **Dashboard → Plugins → Repositories**: `https://raw.githubusercontent.com/SoyJuanFran/jellyfin-smart-skip/main/manifest.json`.
 2. Install **Smart Skip** from the catalog and restart Jellyfin.
 
 ## Settings
