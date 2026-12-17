@@ -1,68 +1,46 @@
 # Smart Skip
 
-Jellyfin server plugin (12.4.x) that detects TV intros and end credits (chromaprint via bundled
-`jellyfin-ffmpeg`, chapter markers, black-frame roll detection, and combined chromaprint/black-frame
-refinement), plus optional **Preview** / **Recap** from chapters. Publishes `Intro`/`Outro`
-[media segments](https://jellyfin.org/docs/general/server/media-segments), and adds a configurable
-keyboard skip in the web client.
+![Smart Skip](logo.png)
 
-## What it does
+Smart Skip is a Jellyfin plugin that detects TV intros and end credits and lets you skip them in the web client with a configurable key or an on-screen button. It works on its own and does not depend on Intro Skipper.
 
-- Analyzes each season by comparing audio fingerprints across episodes to find shared intros and credits,
-  with chapter-based segments when markers are present, analysis-versioned storage (re-scan after upgrades), and preview-aware outro end times.
-- Stores results per episode and can publish them as Jellyfin media segments for apps that support skip buttons.
-- Injects a small web script so you can press a key to skip only while playback is inside a detected segment.
+- Detects intros and credits by comparing audio fingerprints across the episodes of a season (chromaprint via jellyfin-ffmpeg), using chapter markers when available and black-frame detection for credits
+- Optional Preview and Recap segments from chapter markers
+- Configurable skip key (default `S`; Space, Enter and the arrow keys also work), on-screen skip button, and optional auto-skip for intros and credits
+- Separate switches to enable or disable intro skip and credits/outro skip
+- Skip button and messages follow the Jellyfin display language, with built-in strings for 23 locales (English as fallback)
+- Optionally publishes its segments to Jellyfin Media Segments for other clients and apps
+- Analyzes new content automatically and on a scheduled task
 
-## Install
+## Installation
 
-1. Add this repository URL to **Dashboard → Plugins → Repositories**: `https://raw.githubusercontent.com/SoyJuanFran/jellyfin-smart-skip/main/manifest.json`.
-2. Install **Smart Skip** from the catalog and restart Jellyfin.
+In the Jellyfin Dashboard go to **Plugins** > **Catalog** > **Repositories** (or **Dashboard** > **Plugins** > **Repositories**) and add a new repository:
 
-## Settings
+- **Repository name:** Smart Skip
+- **Repository URL:** `https://raw.githubusercontent.com/SoyJuanFran/Smart-Skip/main/manifest.json`
 
-Open **Dashboard → Plugins → Smart Skip**:
+Then install **Smart Skip** from the Catalog and restart Jellyfin.
 
-- **Skip controls** (top): **Skip key** (default `S`; Space, Enter, and arrow keys work), **Enable intro skip**, **Enable credits/outro skip** (off disables key and auto-skip for that type), **Show on-screen skip button**, plus **auto-skip** toggles (auto-skip off by default).
-- Detection, **Publish Smart Skip segments to Jellyfin Media Segments (for other clients)**, libraries, and FFmpeg parallelism below.
+## Configuration
+
+Open **Dashboard** > **Plugins** > **Smart Skip**:
+
+- **Skip controls:** skip key, enable intro skip, enable credits/outro skip, show on-screen skip button during segments, auto-skip intros and auto-skip credits.
+- **Detection:** detect intros, detect credits, use chapter markers, detect credits in movies, analyze new content automatically, and maximum parallel analyses.
+- **Publish Smart Skip segments to Jellyfin Media Segments (for other clients):** lets other clients and apps use the detected segments.
+- **Libraries:** limit analysis to selected libraries (empty = all).
 
 ## How skipping works
 
-- The web client loads segments from **Smart Skip only** (`/SmartSkip/Segments`); it does not merge Jellyfin’s shared Media Segments API (so Intro Skipper segments are not used for web skip).
-- The key and on-screen button work only when the playhead is inside a Smart Skip **Intro** or **Outro** segment; otherwise the event is left alone.
-- **Intro** → seek to the end of the segment.
-- **Outro** → if the segment reaches the last ~3 seconds of the episode, go to the **next episode**; otherwise seek to the end of the credits.
-- Auto-skip uses the same rules once per segment per playback until you change the item or seek back into a segment after an auto-skip.
-
-## Keyboard conflicts
-
-[Jellyfin Enhanced](https://github.com/n00bjs/Jellyfin-Enhanced) binds **`S`** to the subtitle menu and **`O`** to its own intro/outro skip on `document` in capture phase. Smart Skip listens on **`window`** in capture phase and only calls `preventDefault` while you are inside a Smart Skip segment, so **`S` still opens the subtitle menu** outside segments. You can change the key in either plugin if you prefer.
-
-## Using alongside Intro Skipper
-
-If both plugins are installed, turn off **Publish Smart Skip segments to Jellyfin Media Segments** in one of them (or in Intro Skipper) to avoid duplicate `Intro`/`Outro` segments for other clients. Web playback skip still uses Smart Skip’s own segment store.
-
-## Mobile and TV apps
-
-The configurable key works in the **Jellyfin web client** only. Native apps (Findroid, Android TV, etc.) use published media segments when **Publish segments to Jellyfin** is enabled and show their own skip control when the app supports media segments.
+- The web client uses Smart Skip's own segments. The key and the on-screen button only act while playback is inside a detected intro or outro.
+- **Intro:** jumps to the end of the intro.
+- **Outro:** if the credits reach the end of the episode, plays the next episode; otherwise jumps to the end of the credits.
+- The configurable key works in the Jellyfin web client. Native apps can use the segments published to Jellyfin Media Segments when that option is enabled and the app supports media segments.
 
 ## Credits
 
 Detection logic is adapted from [Intro Skipper](https://github.com/intro-skipper/intro-skipper) (GPL-3.0-only). See `NOTICE`.
 
-## Optional JS tests
-
-If `node` is on your `PATH`:
-
-```bash
-node --test Jellyfin.Plugin.SmartSkip.Tests/js/client.helpers.test.js
-```
-
-On Windows (PowerShell or cmd), pass a glob because directory discovery differs from Unix:
-
-```bash
-node --test Jellyfin.Plugin.SmartSkip.Tests\js\*.test.js
-```
-
 ## License
 
-GPL-3.0-only.
+GPL-3.0
